@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rm Gemfile.lock
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # zizmor: ignore[cache-poisoning] -- cached gems are used for testing, not release artifact generation # v1.338.0
+      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # zizmor: ignore[cache-poisoning] -- cached gems are used for testing, not release artifact generation # v1.343.0
         with:
           ruby-version: "4.0"
           bundler-cache: true
@@ -48,7 +48,7 @@ jobs:
         uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
 
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
 
@@ -73,7 +73,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rm Gemfile.lock
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # zizmor: ignore[cache-poisoning] -- cached gems are used for testing, not release artifact generation # v1.338.0
+      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # zizmor: ignore[cache-poisoning] -- cached gems are used for testing, not release artifact generation # v1.343.0
         with:
           ruby-version: ${{matrix.ruby}}
           bundler-cache: true
@@ -88,7 +88,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rm Gemfile.lock
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
         with:
           ruby-version: "4.0"
       - name: Install nokogiri with system libraries
