@@ -203,6 +203,9 @@ module Rails
       def scrub(node)
         if node.text?
           CONTINUE
+        elsif Loofah::HTML5::Scrub.cdata_needs_escaping?(node)
+          node.replace(Loofah::HTML5::Scrub.cdata_escape(node))
+          CONTINUE
         else
           node.before node.children
           node.remove
